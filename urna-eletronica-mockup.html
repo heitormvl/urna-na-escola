@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Urna Eletrônica — Mockup Visual</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- Material Design Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #d6d6d6;
+      background-image:
+        radial-gradient(circle at 20% 30%, #e0e0e0 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, #c8c8c8 0%, transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* ─────────────────────────────────────────────
+       URNA — CORPO EXTERNO
+    ───────────────────────────────────────────── */
+    .urna-body {
+      display: flex;
+      width: 100%;
+      max-width: 1080px;
+      height: 660px;
+      background: linear-gradient(160deg, #4a4a4a 0%, #2c2c2c 60%, #1e1e1e 100%);
+      border-radius: 18px 18px 14px 14px;
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.55),
+        0 2px 0 rgba(255,255,255,0.08) inset,
+        0 -3px 0 rgba(0,0,0,0.4) inset;
+      overflow: hidden;
+      border: 3px solid #111;
+      position: relative;
+    }
+
+    /* Reflexo plástico no topo */
+    .urna-body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.07) 0%,
+        transparent 100%);
+      border-radius: 16px 16px 0 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ─────────────────────────────────────────────
+       COLUNA ESQUERDA — TELA LCD (60%)
+    ───────────────────────────────────────────── */
+    .col-left {
+      width: 60%;
+      padding: 18px 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      background: #3b3b3b;
+      border-right: 5px solid #111;
+      position: relative;
+    }
+
+    /* Detalhes laterais da moldura */
+    .col-left::after {
+      content: '';
+      position: absolute;
+      right: -2px; top: 30px; bottom: 30px;
+      width: 3px;
+      background: linear-gradient(to bottom,
+        transparent, rgba(255,255,255,0.08), transparent);
+    }
+
+    /* Tela LCD */
+    .lcd-screen {
+      flex: 1;
+      background: #ecf5ec;
+      border-radius: 10px;
+      border: 4px solid #333;
+      box-shadow:
+        inset 0 3px 10px rgba(0,0,0,0.25),
+        inset 0 0 0 2px rgba(0,0,0,0.1),
+        0 0 0 2px #666;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 10px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* ── Cabeçalho da tela ── */
+    .screen-header {
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #8bc34a;
+    }
+
+    .screen-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #558b2f;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .screen-cargo {
+      font-size: 20px;
+      font-weight: 900;
+      color: #1b5e20;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    /* ── Área do número digitado ── */
+    .number-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      justify-content: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #a5d6a7;
+    }
+
+    .number-row .row-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #558b2f;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    .digit-box {
+      width: 48px;
+      height: 56px;
+      border: 2px solid #388e3c;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #1b5e20;
+      background: #f1f8e9;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .digit-box.filled {
+      background: #c8e6c9;
+      color: #1b5e20;
+    }
+
+    /* ── Área do candidato ── */
+    .candidate-area {
+      flex: 1;
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+      padding: 4px 0;
+      overflow: hidden;
+    }
+
+    /* Placeholder da Foto */
+    .photo-placeholder {
+      flex-shrink: 0;
+      width: 108px;
+      border: 2px solid #a5d6a7;
+      border-radius: 6px;
+      background: #f9fbe7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .photo-placeholder .photo-label {
+      position: absolute;
+      bottom: 4px;
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #81c784;
+      font-weight: 700;
+    }
+
+    /* Wrapper do ícone do pássaro */
+    .bird-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Ícone pássaro — estilo desenho infantil */
+    .bird-icon {
+      font-size: 62px;
+      color: #c62828;          /* vermelho — estilo lápis de criança */
+      line-height: 1;
+      display: block;
+      filter: drop-shadow(1px 2px 0 rgba(180,0,0,0.4));
+    }
+
+    /* Gravata borboleta simulada com CSS (pseudo-triângulos) */
+    .bowtie {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -10px;
+      margin-bottom: 2px;
+    }
+
+    .bowtie-left {
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 14px solid #7b1fa2;
+    }
+
+    .bowtie-knot {
+      width: 7px;
+      height: 9px;
+      background: #6a1b9a;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px #4a148c;
+    }
+
+    .bowtie-right {
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-left: 14px solid #7b1fa2;
+    }
+
+    /* Sorriso simulado com border-radius */
+    .bird-smile {
+      width: 22px;
+      height: 11px;
+      border: 0;
+      border-bottom: 3px solid #b71c1c;
+      border-radius: 0 0 60% 60%;
+      margin-top: 1px;
+    }
+
+    /* Informações do candidato */
+    .candidate-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px 0;
+    }
+
+    .info-sublabel {
+      font-size: 9px;
+      color: #81c784;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .candidate-number-badge {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #1b5e20;
+      background: #c8e6c9;
+      border: 1px solid #a5d6a7;
+      border-radius: 6px;
+      padding: 1px 12px;
+      display: inline-block;
+      letter-spacing: 6px;
+      line-height: 1.3;
+    }
+
+    .candidate-name {
+      font-size: 17px;
+      font-weight: 900;
+      color: #1b5e20;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .candidate-party {
+      font-size: 11px;
+      color: #388e3c;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    /* ── Rodapé da tela com instruções ── */
+    .screen-footer {
+      border-top: 2px solid #a5d6a7;
+      padding-top: 7px;
+      text-align: center;
+    }
+
+    .screen-footer p {
+      font-size: 10px;
+      font-weight: 700;
+      color: #2e7d32;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .highlight-green {
+      color: #1b5e20;
+      background: #c8e6c9;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .highlight-orange {
+      color: #bf360c;
+      background: #ffe0b2;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    /* ─────────────────────────────────────────────
+       COLUNA DIREITA — TECLADO FÍSICO (40%)
+    ───────────────────────────────────────────── */
+    .col-right {
+      width: 40%;
+      background: linear-gradient(170deg, #2d2d2d 0%, #1a1a1a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 16px 16px;
+      gap: 12px;
+    }
+
+    /* ── Brasão / Cabeçalho institucional ── */
+    .brasao-area {
+      text-align: center;
+      color: #c9a84c;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+      width: 100%;
+    }
+
+    /* Brasão simulado com CSS */
+    .brasao-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #c9a84c;
+      background: radial-gradient(circle, #2a2400, #0d0c00);
+      margin: 0 auto 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow:
+        0 0 0 3px #1a1a1a,
+        0 0 0 4px #c9a84c44,
+        0 0 8px rgba(201,168,76,0.3);
+    }
+
+    .brasao-emblem::before {
+      content: '★';
+      color: #c9a84c;
+      font-size: 22px;
+      text-shadow: 0 0 6px rgba(201,168,76,0.8);
+    }
+
+    /* Ramos do brasão simulados */
+    .brasao-emblem::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(201,168,76,0.35);
+    }
+
+    .brasao-title {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #c9a84c;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    .tse-sub {
+      font-size: 7px;
+      color: #666;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ── Teclado numérico ── */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .key-num {
+      background: linear-gradient(180deg, #1c1c1c 0%, #0e0e0e 100%);
+      border: 1px solid #555;
+      border-bottom: 3px solid #000;
+      border-radius: 9px;
+      color: #f5f5f5;
+      font-family: 'Roboto', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      padding: 11px 0;
+      text-align: center;
+      cursor: default;
+      user-select: none;
+      box-shadow:
+        0 3px 0 #000,
+        inset 0 1px rgba(255,255,255,0.07),
+        inset 0 -1px rgba(0,0,0,0.3);
+      letter-spacing: 0;
+      line-height: 1;
+      position: relative;
+      transition: none;
+    }
+
+    .key-num .key-sub {
+      display: block;
+      font-size: 7px;
+      color: #666;
+      letter-spacing: 1px;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    .key-zero {
+      grid-column: 2;
+    }
+
+    /* ── Botões de ação ── */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .action-btn {
+      border-radius: 9px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 900;
+      text-align: center;
+      cursor: default;
+      user-select: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 4px;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .btn-branco {
+      background: linear-gradient(180deg, #f8f8f8, #e0e0e0);
+      color: #222;
+      border: 1px solid #bbb;
+      border-bottom: 3px solid #999;
+      box-shadow: 0 2px 0 #888, inset 0 1px rgba(255,255,255,0.9);
+    }
+
+    .btn-corrige {
+      background: linear-gradient(180deg, #ff8f00, #e65100);
+      color: #111;
+      border: 1px solid #bf360c;
+      border-bottom: 3px solid #8d2400;
+      box-shadow: 0 2px 0 #5d1800, inset 0 1px rgba(255,255,255,0.2);
+    }
+
+    .btn-confirma {
+      grid-column: 1 / -1;
+      background: linear-gradient(180deg, #43a047, #2e7d32);
+      color: #fff;
+      border: 1px solid #1b5e20;
+      border-bottom: 3px solid #0d3b10;
+      box-shadow: 0 4px 0 #0a2e0c, inset 0 1px rgba(255,255,255,0.2);
+      font-size: 14px;
+      padding: 13px 4px;
+    }
+
+    .btn-confirma .check-symbol {
+      font-size: 16px;
+      vertical-align: middle;
+      margin-right: 4px;
+      font-style: normal;
+    }
+
+    /* ─────────────────────────────────────────────
+       DETALHE — PARAFUSOS NOS CANTOS
+    ───────────────────────────────────────────── */
+    .screw {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #888, #333);
+      border: 1px solid #222;
+      z-index: 5;
+    }
+
+    .screw::after {
+      content: '—';
+      position: absolute;
+      font-size: 6px;
+      color: #555;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .screw-tl { top: 8px; left: 8px; }
+    .screw-tr { top: 8px; right: 8px; }
+    .screw-bl { bottom: 8px; left: 8px; }
+    .screw-br { bottom: 8px; right: 8px; }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVIDADE TABLET
+    ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .urna-body {
+        height: auto;
+        min-height: 500px;
+      }
+
+      .bird-icon { font-size: 50px; }
+      .screen-cargo { font-size: 16px; }
+      .candidate-name { font-size: 14px; }
+      .key-num { font-size: 20px; padding: 9px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="urna-body">
+
+    <!-- Parafusos decorativos nos cantos -->
+    <div class="screw screw-tl"></div>
+    <div class="screw screw-tr"></div>
+    <div class="screw screw-bl"></div>
+    <div class="screw screw-br"></div>
+
+    <!-- ═══════════════════════════════════════
+         COLUNA ESQUERDA — TELA LCD
+    ═════════════════════════════════════════ -->
+    <div class="col-left">
+      <div class="lcd-screen">
+
+        <!-- Cabeçalho da tela -->
+        <div class="screen-header">
+          <div class="screen-label">Seu Voto Para</div>
+          <div class="screen-cargo">Representante</div>
+        </div>
+
+        <!-- Números digitados -->
+        <div class="number-row">
+          <span class="row-label">Nº</span>
+          <div class="digit-box filled">5</div>
+          <div class="digit-box filled">5</div>
+        </div>
+
+        <!-- Área do candidato -->
+        <div class="candidate-area">
+
+          <!-- Foto/Avatar do Candidato -->
+          <div class="photo-placeholder">
+            <div class="bird-wrapper">
+              <!-- Ícone de pássaro (Material Design Icons) em vermelho estilo infantil -->
+              <span class="mdi mdi-bird bird-icon"></span>
+
+              <!-- Gravata borboleta simulada com CSS puro -->
+              <div class="bowtie">
+                <div class="bowtie-left"></div>
+                <div class="bowtie-knot"></div>
+                <div class="bowtie-right"></div>
+              </div>
+
+              <!-- Sorriso simulado com CSS -->
+              <div class="bird-smile"></div>
+            </div>
+            <span class="photo-label">Foto</span>
+          </div>
+
+          <!-- Dados textuais do candidato -->
+          <div class="candidate-info">
+            <span class="info-sublabel">Candidato</span>
+
+            <div class="candidate-number-badge">55</div>
+
+            <div class="candidate-name">
+              Pardalberto<br>de Assis
+            </div>
+
+            <div class="candidate-party">
+              Partido: ADB<br>
+              <strong>Aves do Bem</strong>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Rodapé com instruções -->
+        <div class="screen-footer">
+          <p>
+            Aperte a tecla:&nbsp;
+            <span class="highlight-green">VERDE para CONFIRMAR</span>
+            &nbsp;&nbsp;
+            <span class="highlight-orange">LARANJA para CORRIGIR</span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         COLUNA DIREITA — TECLADO FÍSICO
+    ═════════════════════════════════════════ -->
+    <div class="col-right">
+
+      <!-- Brasão institucional (simulado com CSS) -->
+      <div class="brasao-area">
+        <div class="brasao-emblem"></div>
+        <div class="brasao-title">
+          República<br>Federativa do Brasil
+        </div>
+        <div class="tse-sub">Tribunal Superior Eleitoral</div>
+      </div>
+
+      <!-- Teclado numérico -->
+      <div class="keypad">
+        <div class="key-num">1<span class="key-sub">ABC</span></div>
+        <div class="key-num">2<span class="key-sub">DEF</span></div>
+        <div class="key-num">3<span class="key-sub">GHI</span></div>
+        <div class="key-num">4<span class="key-sub">JKL</span></div>
+        <div class="key-num">5<span class="key-sub">MNO</span></div>
+        <div class="key-num">6<span class="key-sub">PQR</span></div>
+        <div class="key-num">7<span class="key-sub">STU</span></div>
+        <div class="key-num">8<span class="key-sub">VWX</span></div>
+        <div class="key-num">9<span class="key-sub">YZ</span></div>
+        <!-- Tecla 0 centralizada -->
+        <div class="key-num key-zero">0</div>
+      </div>
+
+      <!-- Botões de ação -->
+      <div class="action-row">
+        <div class="action-btn btn-branco">Branco</div>
+        <div class="action-btn btn-corrige">Corrige</div>
+        <div class="action-btn btn-confirma">
+          <i class="check-symbol">✓</i> Confirma
+        </div>
+      </div>
+
+    </div><!-- /col-right -->
+
+  </div><!-- /urna-body -->
+
+</body>
+</html>

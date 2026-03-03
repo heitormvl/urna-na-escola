@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Professor – Democracia na Escola</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: #f0f2f6;
+      color: #1a2035;
+      min-height: 100vh;
+      font-size: 14px;
+    }
+
+    /* ─── Header ────────────────────────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #003370 0%, #004080 60%, #00529e 100%);
+      color: #fff;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.30);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-logo {
+      width: 38px;
+      height: 38px;
+      background: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ícone de urna simplificado em CSS puro */
+    .urn-icon {
+      position: relative;
+      width: 22px;
+      height: 20px;
+    }
+    .urn-icon::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 2px;
+      width: 18px; height: 14px;
+      background: #004080;
+      border-radius: 2px 2px 4px 4px;
+    }
+    .urn-icon::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 22px; height: 8px;
+      background: #004080;
+      border-radius: 3px 3px 0 0;
+    }
+    .urn-slot {
+      position: absolute;
+      top: 2px; left: 50%;
+      transform: translateX(-50%);
+      width: 8px; height: 3px;
+      background: #fff;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .header-title-group { line-height: 1.1; }
+    .header-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .header-subtitle {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.75;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.20);
+      border-radius: 50px;
+      padding: 6px 14px 6px 6px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffcc00, #ff9900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #003370;
+      flex-shrink: 0;
+    }
+
+    .user-info { line-height: 1.2; }
+    .user-name { font-size: 13px; font-weight: 600; }
+    .user-role { font-size: 10px; font-weight: 400; opacity: 0.70; }
+
+    /* ─── Main Content ───────────────────────────────────────────────── */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      font-size: 12px;
+      color: #6b7490;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .breadcrumb span { cursor: pointer; }
+    .breadcrumb span:hover { color: #004080; }
+    .breadcrumb .sep { color: #c0c5d8; }
+    .breadcrumb .current { color: #1a2035; font-weight: 600; }
+
+    /* ─── Status Card ───────────────────────────────────────────────── */
+    .status-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      border-left: 5px solid #22c55e;
+      margin-bottom: 24px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #edfff4;
+      border: 1.5px solid #22c55e;
+      border-radius: 50px;
+      padding: 6px 16px;
+    }
+
+    /* Indicador pulsante CSS puro */
+    @keyframes pulse-ring {
+      0%   { transform: scale(1);   opacity: 1; }
+      70%  { transform: scale(2.0); opacity: 0; }
+      100% { transform: scale(1);   opacity: 0; }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.15); }
+    }
+
+    .pulse-wrapper { position: relative; width: 14px; height: 14px; }
+    .pulse-dot {
+      width: 10px; height: 10px;
+      background: #22c55e;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px; left: 2px;
+      animation: pulse-dot 1.4s ease-in-out infinite;
+    }
+    .pulse-ring {
+      width: 14px; height: 14px;
+      border: 2px solid #22c55e;
+      border-radius: 50%;
+      position: absolute;
+      top: 0; left: 0;
+      animation: pulse-ring 1.4s ease-out infinite;
+    }
+
+    .status-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #16a34a;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .status-divider {
+      width: 1px;
+      height: 36px;
+      background: #e2e6f0;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #004080;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: #6b7490;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+    }
+
+    .status-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f4ff;
+      border-radius: 8px;
+      padding: 8px 14px;
+    }
+    .meta-icon {
+      font-size: 20px;
+    }
+    .meta-text .meta-label {
+      font-size: 10px;
+      color: #6b7490;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .meta-text .meta-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a2035;
+    }
+
+    /* Botões */
+    .status-actions { display: flex; gap: 10px; }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(220,38,38,0.35);
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    /* ─── Section Title ─────────────────────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a2035;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: #004080;
+      border-radius: 4px;
+    }
+
+    .section-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: #e8f0ff;
+      color: #004080;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    /* ─── Tabela de Apuração ────────────────────────────────────────── */
+    .table-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .table-card table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-card thead tr {
+      background: #f8f9fc;
+      border-bottom: 2px solid #e6eaf4;
+    }
+
+    .table-card thead th {
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7490;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .table-card thead th.center { text-align: center; }
+
+    .table-card tbody tr {
+      border-bottom: 1px solid #f0f2f8;
+      transition: background 0.15s;
+    }
+
+    .table-card tbody tr:nth-child(even) { background: #fafbfe; }
+    .table-card tbody tr:last-child { border-bottom: none; }
+
+    /* Linha vencedora com destaque */
+    .row-winner {
+      background: linear-gradient(90deg, #fffbeb 0%, #fefce8 100%) !important;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .table-card td {
+      padding: 14px 18px;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    .col-pos { text-align: center; min-width: 60px; }
+    .col-foto { text-align: center; min-width: 72px; }
+    .col-nome { min-width: 200px; }
+    .col-partido { min-width: 180px; }
+    .col-votos { text-align: center; min-width: 80px; }
+    .col-pct { min-width: 160px; }
+
+    /* Badge de posição */
+    .pos-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .pos-number {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .pos-winner .pos-number { color: #b45309; }
+    .pos-2nd .pos-number    { color: #64748b; }
+    .pos-3rd .pos-number    { color: #92400e; }
+    .pos-null .pos-number   { color: #94a3b8; font-size: 22px; }
+
+    /* Estrela dourada CSS puro */
+    .star-gold {
+      display: inline-block;
+      color: #f59e0b;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* ─── Foto Placeholders ─────────────────────────────────────────── */
+    .bird-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto;
+      position: relative;
+      overflow: visible;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* === PARDALBERTO – pássaro vermelho (Pintassilgo vermelho) === */
+    .bird-pardal {
+      background: radial-gradient(circle at 50% 55%, #e63232 0%, #c41e1e 100%);
+      border-radius: 50%;
+      border: 3px solid #b91c1c;
+      box-shadow: 0 3px 10px rgba(220,38,38,0.30);
+    }
+
+    /* Penas do topo */
+    .bird-pardal::before {
+      content: '';
+      position: absolute;
+      top: -5px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 9px solid #c41e1e;
+    }
+
+    /* Bico e olho do pardal */
+    .bird-pardal .beak {
+      position: absolute;
+      bottom: 12px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 7px solid #fbbf24;
+    }
+    .bird-pardal .eye {
+      position: absolute;
+      top: 14px; left: 50%;
+      transform: translateX(-50%);
+      width: 8px; height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      border: 1.5px solid #7f1d1d;
+    }
+    .bird-pardal .eye::after {
+      content: '';
+      width: 4px; height: 4px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px; left: 1px;
+    }
+    /* Gravata CSS */
+    .bird-pardal .tie {
+      position: absolute;
+      bottom: 2px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .tie-knot {
+      width: 6px; height: 5px;
+      background: #1e3a8a;
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+    .tie-body {
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 9px solid #1e3a8a;
+      margin: 0 auto;
+    }
+
+    /* === CORUJULIANA – Coruja === */
+    .bird-coruja {
+      background: radial-gradient(circle at 50% 55%, #d4a44c 0%, #92600a 100%);
+      border-radius: 50%;
+      border: 3px solid #92600a;
+      box-shadow: 0 3px 10px rgba(146,96,10,0.30);
+    }
+    .bird-coruja::before {
+      content: '';
+      position: absolute;
+      top: -4px; left: 14px;
+      width: 7px; height: 10px;
+      background: #92600a;
+      border-radius: 50% 50% 0 0;
+      box-shadow: 15px 0 0 #92600a;
+    }
+    .bird-coruja .eye {
+      position: absolute;
+      top: 12px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+    .big-eye {
+      width: 12px; height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      border: 2px solid #5c3a00;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .big-eye::after {
+      content: '';
+      width: 6px; height: 6px;
+      background: #1a0a00;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px; left: 1px;
+    }
+    .bird-coruja .beak {
+      position: absolute;
+      bottom: 13px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 3px solid transparent;
+      border-right: 3px solid transparent;
+      border-top: 5px solid #d97706;
+    }
+
+    /* === TICO-TICO – Tico-Tico === */
+    .bird-tico {
+      background: radial-gradient(circle at 50% 55%, #a78355 0%, #6b4c1d 100%);
+      border-radius: 50%;
+      border: 3px solid #6b4c1d;
+      box-shadow: 0 3px 10px rgba(107,76,29,0.30);
+    }
+    .bird-tico::before {
+      content: '';
+      position: absolute;
+      top: -4px; left: 50%;
+      transform: translateX(-50%);
+      width: 12px; height: 8px;
+      background: #3d1f00;
+      border-radius: 50% 50% 0 0;
+    }
+    .bird-tico .eye {
+      position: absolute;
+      top: 15px; left: 50%;
+      transform: translateX(-50%);
+      width: 7px; height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      border: 1.5px solid #3d1f00;
+    }
+    .bird-tico .eye::after {
+      content: '';
+      width: 3px; height: 3px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px; left: 1px;
+    }
+    .bird-tico .stripe {
+      position: absolute;
+      top: 10px; left: 50%;
+      transform: translateX(-50%);
+      width: 30px; height: 3px;
+      background: #3d1f00;
+      border-radius: 2px;
+    }
+    .bird-tico .beak {
+      position: absolute;
+      bottom: 13px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 3px solid transparent;
+      border-right: 3px solid transparent;
+      border-top: 6px solid #fbbf24;
+    }
+
+    /* Placeholder nulo */
+    .bird-null {
+      background: #f1f5f9;
+      border-radius: 50%;
+      border: 2px dashed #cbd5e1;
+      box-shadow: none;
+    }
+    .null-icon {
+      font-size: 22px;
+      color: #94a3b8;
+    }
+
+    /* ─── Células da tabela ─────────────────────────────────────────── */
+    .candidate-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a2035;
+    }
+    .candidate-sub {
+      font-size: 11px;
+      color: #8898aa;
+      margin-top: 2px;
+    }
+
+    .partido-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .partido-adb  { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .partido-ped  { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+    .partido-pdb  { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+    .partido-null { background: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; font-style: italic; }
+
+    .votos-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #004080;
+    }
+
+    /* Barra de progresso */
+    .pct-cell { display: flex; flex-direction: column; gap: 5px; }
+    .pct-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a2035;
+    }
+    .pct-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e6eaf4;
+      border-radius: 4px;
+      overflow: hidden;
+      min-width: 110px;
+    }
+    .pct-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: #2563eb;
+    }
+    .pct-fill-winner { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .pct-fill-2      { background: linear-gradient(90deg, #6366f1, #4f46e5); }
+    .pct-fill-3      { background: linear-gradient(90deg, #10b981, #059669); }
+    .pct-fill-null   { background: #cbd5e1; }
+
+    /* ─── Cards de Summary ──────────────────────────────────────────── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .summary-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+
+    .icon-blue   { background: #dbeafe; }
+    .icon-green  { background: #dcfce7; }
+    .icon-amber  { background: #fef9c3; }
+
+    .summary-info {}
+    .summary-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a2035;
+      line-height: 1;
+    }
+    .summary-lbl {
+      font-size: 11px;
+      font-weight: 500;
+      color: #6b7490;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-top: 3px;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #a0aec0;
+      padding-top: 12px;
+      border-top: 1px solid #e6eaf4;
+      margin-top: 8px;
+    }
+
+    .footer strong { color: #004080; }
+
+    /* ─── Responsividade básica ─────────────────────────────────────── */
+    @media (max-width: 800px) {
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+      .status-card { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── Animação de entrada das linhas ────────────────────────────── */
+    @keyframes slideInRow {
+      from { opacity: 0; transform: translateX(-12px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .table-card tbody tr:nth-child(1) { animation: slideInRow 0.35s ease 0.05s both; }
+    .table-card tbody tr:nth-child(2) { animation: slideInRow 0.35s ease 0.12s both; }
+    .table-card tbody tr:nth-child(3) { animation: slideInRow 0.35s ease 0.19s both; }
+    .table-card tbody tr:nth-child(4) { animation: slideInRow 0.35s ease 0.26s both; }
+
+    /* Tooltip-like nota de atualização */
+    .live-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 6px; height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse-dot 1.4s ease-in-out infinite;
+    }
+
+    /* Rodapé de tabela */
+    .table-foot {
+      background: #f8f9fc;
+      border-top: 2px solid #e6eaf4;
+    }
+    .table-foot td {
+      padding: 12px 18px;
+      font-size: 12px;
+      color: #6b7490;
+    }
+    .total-label { font-weight: 700; color: #1a2035; }
+    .total-val   { font-size: 18px; font-weight: 800; color: #004080; text-align: center; }
+    .total-pct   { font-weight: 700; color: #004080; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ══════════════════════════════════════ -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo">
+      <div class="urn-icon">
+        <div class="urn-slot"></div>
+      </div>
+    </div>
+    <div class="header-title-group">
+      <div class="header-title">Painel do Professor</div>
+      <div class="header-subtitle">Democracia na Escola &mdash; Urna Eletrônica Didática</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="user-badge">
+      <div class="user-avatar">M</div>
+      <div class="user-info">
+        <div class="user-name">Prof. Maverick</div>
+        <div class="user-role">Mackenzie &bull; Administrador</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ MAIN ════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <span>Início</span>
+    <span class="sep">›</span>
+    <span>Turmas</span>
+    <span class="sep">›</span>
+    <span>9º Ano A</span>
+    <span class="sep">›</span>
+    <span class="current">Apuração em Tempo Real</span>
+  </div>
+
+  <!-- ── Status Card ─────────────────────────────────────────────── -->
+  <div class="status-card">
+    <div class="status-left">
+
+      <div class="status-badge">
+        <div class="pulse-wrapper"><div class="pulse-ring"></div><div class="pulse-dot"></div></div>
+        <span class="status-label">&#9632; Eleição Ativa</span>
+      </div>
+
+      <div class="status-divider"></div>
+
+      <div class="stat-item">
+        <div class="stat-value">37</div>
+        <div class="stat-label">Votos Apurados</div>
+      </div>
+
+      <div class="status-divider"></div>
+
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Candidatos</div>
+      </div>
+
+      <div class="status-divider"></div>
+
+      <div class="status-meta">
+        <div class="meta-icon">🏫</div>
+        <div class="meta-text">
+          <div class="meta-label">Turma</div>
+          <div class="meta-value">9º Ano A &nbsp;&bull;&nbsp; 2026</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="status-actions">
+      <button class="btn btn-secondary">&#9866; ZERAR URNA</button>
+      <button class="btn btn-danger">&#9632; ENCERRAR VOTAÇÃO</button>
+    </div>
+  </div>
+
+  <!-- ── Summary Cards ───────────────────────────────────────────── -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-icon-box icon-amber" style="font-size:26px;">🏆</div>
+      <div class="summary-info">
+        <div class="summary-val">Pardalberto</div>
+        <div class="summary-lbl">Candidato na Liderança</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon-box icon-blue" style="font-size:26px;">📊</div>
+      <div class="summary-info">
+        <div class="summary-val">48.6%</div>
+        <div class="summary-lbl">Percentual do Líder</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon-box icon-green" style="font-size:26px;">✅</div>
+      <div class="summary-info">
+        <div class="summary-val">35</div>
+        <div class="summary-lbl">Votos Válidos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tabela de Apuração ──────────────────────────────────────── -->
+  <div class="section-header">
+    <div class="section-title">Resultado da Apuração</div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="live-tag"><span class="live-dot"></span> Atualização ao Vivo</div>
+      <div class="section-badge">Total: 37 votos</div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-pos center">Posição</th>
+          <th class="col-foto center">Foto</th>
+          <th class="col-nome">Nome do Candidato</th>
+          <th class="col-partido">Partido</th>
+          <th class="col-votos center">Votos</th>
+          <th class="col-pct">%</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!--── Linha 1 – VENCEDOR ──────────────────────────────────── -->
+        <tr class="row-winner">
+          <td class="col-pos">
+            <div class="pos-badge pos-winner">
+              <span class="star-gold">&#9733;</span>
+              <span class="pos-number">1º</span>
+            </div>
+          </td>
+          <td class="col-foto">
+            <!-- Pardalberto – Pássaro Vermelho com Gravata -->
+            <div class="bird-avatar bird-pardal">
+              <div class="eye"></div>
+              <div class="beak"></div>
+              <div class="tie">
+                <div class="tie-knot"></div>
+                <div class="tie-body"></div>
+              </div>
+            </div>
+          </td>
+          <td class="col-nome">
+            <div class="candidate-name">Pardalberto de Assis</div>
+            <div class="candidate-sub">Nº 11 &bull; Candidato a Presidente</div>
+          </td>
+          <td>
+            <span class="partido-badge partido-adb">🐦 ADB – Aves do Bem</span>
+          </td>
+          <td class="col-votos">
+            <span class="votos-value">18</span>
+          </td>
+          <td class="col-pct">
+            <div class="pct-cell">
+              <span class="pct-value">48.6%</span>
+              <div class="pct-bar-bg">
+                <div class="pct-bar-fill pct-fill-winner" style="width:48.6%"></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!--── Linha 2 ─────────────────────────────────────────────── -->
+        <tr>
+          <td class="col-pos">
+            <div class="pos-badge pos-2nd">
+              <span class="pos-number">2º</span>
+            </div>
+          </td>
+          <td class="col-foto">
+            <!-- Corujuliana – Coruja -->
+            <div class="bird-avatar bird-coruja">
+              <div class="eye" style="top:13px; left:50%; transform:translateX(-50%); display:flex; gap:3px; position:absolute;">
+                <div class="big-eye"></div>
+                <div class="big-eye"></div>
+              </div>
+              <div class="beak"></div>
+            </div>
+          </td>
+          <td class="col-nome">
+            <div class="candidate-name">Corujuliana Silva</div>
+            <div class="candidate-sub">Nº 22 &bull; Candidata a Presidente</div>
+          </td>
+          <td>
+            <span class="partido-badge partido-ped">🦉 PED – Pássaros Educadores</span>
+          </td>
+          <td class="col-votos">
+            <span class="votos-value" style="color:#4f46e5;">12</span>
+          </td>
+          <td class="col-pct">
+            <div class="pct-cell">
+              <span class="pct-value">32.4%</span>
+              <div class="pct-bar-bg">
+                <div class="pct-bar-fill pct-fill-2" style="width:32.4%"></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!--── Linha 3 ─────────────────────────────────────────────── -->
+        <tr>
+          <td class="col-pos">
+            <div class="pos-badge pos-3rd">
+              <span class="pos-number">3º</span>
+            </div>
+          </td>
+          <td class="col-foto">
+            <!-- Tico-Tico Nelson -->
+            <div class="bird-avatar bird-tico">
+              <div class="stripe"></div>
+              <div class="eye"></div>
+              <div class="beak"></div>
+            </div>
+          </td>
+          <td class="col-nome">
+            <div class="candidate-name">Tico-Tico Nelson</div>
+            <div class="candidate-sub">Nº 33 &bull; Candidato a Presidente</div>
+          </td>
+          <td>
+            <span class="partido-badge partido-pdb">🌿 PDB – Pássaros do Brasil</span>
+          </td>
+          <td class="col-votos">
+            <span class="votos-value" style="color:#059669;">5</span>
+          </td>
+          <td class="col-pct">
+            <div class="pct-cell">
+              <span class="pct-value">13.5%</span>
+              <div class="pct-bar-bg">
+                <div class="pct-bar-fill pct-fill-3" style="width:13.5%"></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <!--── Linha 4 – Brancos/Nulos ─────────────────────────────── -->
+        <tr>
+          <td class="col-pos">
+            <div class="pos-badge pos-null">
+              <span class="pos-number" style="font-size:18px; color:#94a3b8;">&mdash;</span>
+            </div>
+          </td>
+          <td class="col-foto">
+            <div class="bird-avatar bird-null" style="display:flex; align-items:center; justify-content:center;">
+              <span class="null-icon">✗</span>
+            </div>
+          </td>
+          <td class="col-nome">
+            <div class="candidate-name" style="color:#94a3b8;">Brancos / Nulos</div>
+            <div class="candidate-sub">Votos sem candidato válido</div>
+          </td>
+          <td>
+            <span class="partido-badge partido-null">&mdash;</span>
+          </td>
+          <td class="col-votos">
+            <span class="votos-value" style="color:#94a3b8; font-size:18px;">2</span>
+          </td>
+          <td class="col-pct">
+            <div class="pct-cell">
+              <span class="pct-value" style="color:#94a3b8;">5.4%</span>
+              <div class="pct-bar-bg">
+                <div class="pct-bar-fill pct-fill-null" style="width:5.4%"></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+
+      <!-- Rodapé com totais -->
+      <tfoot class="table-foot">
+        <tr>
+          <td colspan="4" class="total-label">&#931; Total de Votos Registrados</td>
+          <td class="total-val">37</td>
+          <td><span class="total-pct">100%</span></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────────────── -->
+  <div class="footer">
+    <strong>Urna Eletrônica Didática</strong> &bull; Democracia na Escola &bull;
+    Painel exclusivo para uso do professor &bull;
+    Dados simulados para fins educacionais &bull;
+    &copy; 2026
+  </div>
+
+</main>
+</body>
+</html>
